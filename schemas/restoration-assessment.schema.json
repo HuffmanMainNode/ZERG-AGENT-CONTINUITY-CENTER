@@ -114,5 +114,6 @@
     "outcome",
     "new_execution_instance_required",
     "findings"
-  ]
+  ],
+  "$id": "https://raw.githubusercontent.com/HuffmanMainNode/ZERG-AGENT-CONTINUITY-CENTER/main/schemas/restoration-assessment.schema.json"
 }
