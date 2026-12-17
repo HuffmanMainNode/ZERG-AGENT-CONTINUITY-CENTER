@@ -14,5 +14,6 @@
   "new_execution_instance_required": true,
   "findings": [
     "Synthetic fixture; no real checkpoint inspected."
-  ]
+  ],
+  "schema_version": "0.1.0"
 }
