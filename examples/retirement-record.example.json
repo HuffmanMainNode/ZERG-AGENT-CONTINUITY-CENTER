@@ -12,5 +12,6 @@
   "verification_state": "NOT_ASSESSED",
   "retention_policy_id": "example-retention-policy",
   "recorded_by": "example-orchestrator",
-  "notes": "Synthetic fixture only."
+  "notes": "Synthetic fixture only.",
+  "schema_version": "0.1.0"
 }
