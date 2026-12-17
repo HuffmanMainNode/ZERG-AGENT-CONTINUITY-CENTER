@@ -1,92 +1,63 @@
 # ZERG Agent Continuity Center
 
-**Agent lifecycle preservation, recovery, retirement, and historical custody for the Zerg Coding ecosystem.**
+**Agent lifecycle preservation, recovery, retirement, provenance, and historical custody for the Zerg Coding ecosystem.**  
+Short name: ACC · Status: specification and schema foundation
 
-The Agent Continuity Center (ACC) is the lifecycle record and recovery subsystem for AI workers participating in multi-agent engineering. It preserves the available, authorized evidence of a worker's identity, runtime, assignments, handoffs, decisions, artifacts, verification results, interruptions, and retirement.
+## Executive summary
 
-It is not a claim that a model has a persistent consciousness or that a reconstructed session is the same uninterrupted process. Continuity here is an engineering property: recoverable state, traceable lineage, preserved work, and honest records of what is known and unknown.
+The Agent Continuity Center preserves authorized evidence of logical worker identity, concrete execution instances, task assignments, handoffs, checkpoints, decisions, artifacts, verification, interruption, recovery, and retirement.
 
-## Why this repository exists
+Continuity is an engineering property: recoverable state, traceable lineage, preserved work, and honest records of known and unknown facts. This project makes no claim that a model has persistent consciousness or that a reconstructed session is the same uninterrupted process.
 
-Multi-agent development creates workers rapidly, changes models and runtimes, interrupts sessions, reassigns tasks, and retires execution contexts. Without a dedicated continuity layer, useful work can disappear into chat logs, transient terminals, provider histories, or undocumented handoffs.
+## Five system capabilities
 
-ACC addresses five gaps:
+1. **Recovery Sanctuary:** inspect failed or interrupted execution state and assess whether reconstruction is safe.
+2. **Historical Archive:** preserve task records, checkpoints, events, artifacts, decisions, and evidence.
+3. **Retirement Registry:** formally close execution instances while preserving contribution history.
+4. **Continuity Ledger:** link lifecycle events with provenance and correction history.
+5. **Lineage Resolver:** relate logical worker identity, runtime/model versions, execution instances, tasks, and successor sessions.
 
-1. **Recovery:** interrupted work can be assessed and resumed from verified checkpoints.
-2. **Lineage:** each execution instance is connected to its task, runtime, parent/child session, and handoffs.
-3. **Preservation:** available work products and execution records remain inspectable after a worker stops.
-4. **Retirement:** workers can be formally closed without deleting their contribution history.
-5. **Custody:** records have provenance, access controls, retention rules, integrity checks, and correction history.
+## Identity model
 
-## Terminology
+- Worker identity: stable project-scoped logical identifier.
+- Execution instance: one concrete process/session with runtime and model configuration.
+- Task identity: bounded assignment with contract version.
+- Checkpoint: recoverable snapshot with integrity and completeness metadata.
+- Recovery attempt: a new execution instance created from a prior checkpoint.
+- Retirement record: terminal disposition and preserved contribution history.
 
-- **Worker identity:** stable project-scoped identifier for a logical worker role or registered worker.
-- **Execution instance:** one concrete process/session using a particular runtime and model configuration.
-- **Checkpoint:** a recoverable snapshot of task state, decisions, artifacts, and outstanding work.
-- **Recovery assessment:** evaluation of checkpoint integrity, compatibility, side effects, and unresolved risk before resumption.
-- **Reconstruction:** creation of a new execution instance from preserved state. It is not process resurrection.
-- **Retirement:** formal closure of an execution instance or logical worker record.
-- **Historical archive:** append-oriented collection of preserved records and artifacts.
-- **Memorial record:** a retirement entry preserving the worker's contribution and disposition without implying personhood.
+A reconstructed session MUST receive a new execution_instance_id and reference its predecessor. Never rewrite the original execution history to imply uninterrupted execution.
 
-## System divisions
+## Recovery assessment
 
-### 1. Recovery Sanctuary
+Assess checkpoint integrity, schema compatibility, base commit, workspace changes, dependency state, runtime/model drift, unresolved side effects, expired permissions, and available resource budgets. Suggested outcomes: READY, READY_WITH_WARNINGS, REQUIRES_REVIEW, NOT_RECOVERABLE.
 
-A controlled recovery workspace for suspended, failed, interrupted, or incompatible execution instances.
+Side-effecting work requires explicit approval before resumption. A checkpoint is not automatically safe merely because its hash matches.
 
-It must:
-- inspect checkpoint completeness and integrity;
-- identify model/runtime/version changes;
-- identify uncommitted changes and external side effects;
-- classify recoverability as READY, READY_WITH_WARNINGS, REQUIRES_REVIEW, or NOT_RECOVERABLE;
-- reconstruct only into a new execution instance;
-- require explicit approval before resuming side-effecting work;
-- preserve the original failure and recovery attempt records.
+## Archive record classes
 
-### 2. Agent Historical Archive
+Identity records; execution instances; task contracts; handoffs; context packets; checkpoints; tool and lifecycle events; artifact digests; patches; builds; tests; reviews; verification; failures; corrections; retirement and successor records.
 
-A durable, searchable library of authorized records:
-- identity and execution lineage;
-- task contracts, assignments, and handoffs;
-- decisions, context packets, and checkpoints;
-- tool-call and event records where captured;
-- source and artifact digests;
-- patches, builds, tests, reviews, and verification;
-- failures, corrections, lessons, and retirement summaries.
+Missing telemetry must be represented as missing, not as proof that an event did not occur.
 
-The archive must distinguish missing records from evidence that an event did not occur.
+## Data integrity and custody
 
-### 3. Retirement and Memorial Registry
+Append-oriented event records and content digests support integrity checks. Hashes alone do not prove authorship, trusted time, completeness, or truth. Signatures require authenticated identity and protected keys. Retention, access, export, redaction, and deletion policies must be explicit.
 
-A formal end-of-life register for execution instances and logical workers. It records why the instance ended, what work was preserved, unresolved tasks, final verification state, successor or replacement references, and retention policy.
+## Privacy
 
-Retirement is not deletion. Records may be restricted or redacted under policy, but changes must be traceable.
+Never archive credentials, private keys, recovery phrases, or unnecessary personal data. Use scoped secret references rather than secret values. Public archives may contain only material authorized for public release.
 
-### 4. Continuity Ledger
+## Integration
 
-An append-oriented event history linking creation, assignment, execution, checkpoint, handoff, recovery, verification, and retirement. Hash chaining may detect later alteration, but hashes alone do not establish authorship, trusted time, or truth. Signatures and identity verification are separate capabilities.
+- Task Contracts: assignment and handoff structures.
+- Hive Core: scheduling, leases, cancellation, and recovery orchestration.
+- Observatory: runtime events and evidence envelopes.
+- Safe Workspaces: workspace snapshots and patch provenance.
+- Resource Governor: resource history and admission decisions.
+- ZCS: lifecycle and conformance requirements.
 
-## Lifecycle
-
-REGISTERED -> ASSIGNED -> ACTIVE -> CHECKPOINTED / BLOCKED / INTERRUPTED -> RECOVERY_ASSESSED -> RESUMED_AS_NEW_INSTANCE or RETIRED -> ARCHIVED.
-
-A worker can move through multiple execution instances. A reconstructed session receives a new execution_instance_id and references its predecessor. Never overwrite the original execution history.
-
-## Integration points
-
-- ZERG-TASK-CONTRACTS: task and handoff records.
-- ZERG-HIVE-CORE: scheduling, leases, cancellation, and recovery orchestration.
-- ZERG-OBSERVATORY: runtime events and evidence envelopes.
-- ZERG-SAFE-WORKSPACES: workspace snapshots and patch provenance.
-- ZERG-RESOURCE-GOVERNOR: resource history and admission decisions.
-- ZERG-CODING-STANDARD: lifecycle and conformance requirements.
-
-## Privacy and safety
-
-Do not archive credentials, raw secrets, private keys, or unnecessary personal data. Preserve references to scoped secret stores rather than secret values. Apply access control, encryption at rest where supported, redaction, retention, export, and deletion procedures. Public archives must contain only material authorized for public release.
-
-## Repository map
+## Current repository contents
 
 - `docs/ARCHITECTURE.md`: system boundaries and components.
 - `docs/LIFECYCLE.md`: worker lifecycle, recovery, and retirement.
@@ -94,12 +65,8 @@ Do not archive credentials, raw secrets, private keys, or unnecessary personal d
 - `schemas/execution-instance.schema.json`: concrete runtime instance.
 - `schemas/checkpoint.schema.json`: recoverable state package.
 - `schemas/continuity-event.schema.json`: append-oriented event record.
-- `examples/`: synthetic examples only.
+- `examples/`: synthetic examples.
 
-## Capability status
+## Current status and limits
 
-**Current status: specification and schema foundation.** This repository does not yet implement a recovery runtime, archive database, cryptographic signing service, or desktop interface. Schema validity does not prove secure storage or successful restoration. Features must be marked implemented only after executable tests and evidence are published.
-
-## Licensing
-
-No license is asserted by this initial specification. Select and add a license before inviting external reuse or accepting contributions.
+Specification and schema foundation only. No production recovery runtime, archive database, cryptographic signing service, automatic resurrection, or desktop interface is claimed. Schema validity does not prove secure storage or successful restoration.
