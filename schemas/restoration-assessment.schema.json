@@ -97,9 +97,13 @@
     "approver": {
       "type": "string",
       "minLength": 1
+    },
+    "schema_version": {
+      "const": "0.1.0"
     }
   },
   "required": [
+    "schema_version",
     "assessment_id",
     "prior_execution_instance_id",
     "checkpoint_id",
