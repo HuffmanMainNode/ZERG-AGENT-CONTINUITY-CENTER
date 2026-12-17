@@ -85,5 +85,6 @@
     "unresolved_task_refs",
     "verification_state",
     "retention_policy_id"
-  ]
+  ],
+  "$id": "https://raw.githubusercontent.com/HuffmanMainNode/ZERG-AGENT-CONTINUITY-CENTER/main/schemas/retirement-record.schema.json"
 }
