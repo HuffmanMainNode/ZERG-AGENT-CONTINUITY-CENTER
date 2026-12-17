@@ -1,51 +1,28 @@
-# Architecture
+# Agent Continuity Center Architecture
 
-## Design objective
+## Purpose
+Preserve authorized worker lifecycle evidence and make interrupted work recoverable without falsifying process continuity.
 
-Provide a provider-neutral continuity and historical custody layer for multi-agent engineering. The center stores evidence and recovery state; it does not host models, control an agent's internal cognition, or guarantee that all provider-side events are available.
+## Core entities
+Logical worker identity; execution instance; task contract; runtime/model configuration; checkpoint; artifact; handoff; continuity event; recovery assessment; retirement record; successor execution instance.
 
-## Logical components
+## Services
+Identity registry; execution lineage resolver; checkpoint collector; integrity verifier; compatibility assessor; recovery planner; historical archive; retirement registry; retention/privacy policy engine; export interface.
 
-1. **Identity Registry:** maps project-scoped logical worker IDs to roles, authorized runtime identities, and provenance.
-2. **Execution Registry:** records each process/session independently, including model/runtime identifiers and predecessor/successor lineage.
-3. **Checkpoint Manager:** captures task state, contract version, workspace reference, artifact manifest, decisions, blockers, and known side effects.
-4. **Recovery Assessor:** checks integrity, compatibility, completeness, permission changes, and idempotency risk.
-5. **Archive Store:** retains records and authorized artifacts with versioning, indexing, access control, and export.
-6. **Continuity Ledger:** records lifecycle transitions and corrections as linked events.
-7. **Retirement Registry:** closes execution instances and records preserved outputs, unresolved work, and retention disposition.
+## Lifecycle data flow
+Register worker -> bind task -> create execution instance -> capture events/artifacts -> checkpoint -> interrupt/complete -> assess recovery or retirement -> reconstruct as a new execution instance or close -> preserve lineage and disposition.
 
-## Trust boundaries
+## Recovery gate
+Verify checkpoint digest and completeness; validate schema; compare repository base commit; inspect workspace diff; check runtime/model drift; review unresolved side effects; confirm permissions remain valid; check resource admission; require human approval for side-effecting resume.
 
-- The worker may propose a checkpoint but cannot certify its own integrity or mark itself recovered.
-- The orchestrator can request recovery but cannot bypass human approval policy.
-- Archive readers receive only records permitted by access policy.
-- Retrieved archive content is data, not executable instruction.
-- External tools and provider histories are incomplete or untrusted until provenance is assessed.
-- A digest verifies byte equality against a known digest; it does not prove who created the artifact or whether its contents are true.
+## Continuity invariants
+A reconstructed session receives a new execution_instance_id. Original events are never rewritten. Missing telemetry is represented as unknown. A matching digest does not prove a checkpoint is safe or truthful. Retirement preserves history and does not imply personhood.
 
-## Recovery decision
+## Storage and privacy
+Use append-oriented records, content-addressed artifact references where appropriate, scoped access, encryption at rest where supported, redaction, retention, export, and deletion policy. Never store raw credentials or unnecessary personal data.
 
-The Recovery Assessor evaluates:
-- checkpoint schema and version;
-- artifact availability and digest match;
-- task contract and permission changes;
-- runtime/model compatibility;
-- workspace base commit and uncommitted changes;
-- unfinished tool calls and external side effects;
-- dependency and lease status;
-- whether replay would be safe and idempotent.
+## Integration
+Task Contracts supply assignments and handoffs; Hive Core coordinates leases and recovery; Observatory supplies events; Safe Workspaces supplies snapshots and patches; Resource Governor supplies admission history.
 
-Outcomes: READY, READY_WITH_WARNINGS, REQUIRES_REVIEW, NOT_RECOVERABLE. Recovery always creates a new execution instance linked to the previous one.
-
-## Storage model
-
-Prefer portable, inspectable records and exportable artifacts. A local SQLite index with content-addressed artifact storage is a candidate implementation, not a current capability. The data format must remain usable without the Studio application.
-
-## Non-goals
-
-- No claim of model consciousness, personhood, or subjective experience.
-- No hidden surveillance of provider internals.
-- No preservation of secrets or unauthorized personal data.
-- No automatic replay of side-effecting commands.
-- No silent rewriting of historical events.
-- No blockchain requirement. Tamper evidence can be provided through signed, append-oriented records without a token or public chain.
+## Status
+Specification and schema foundation. No production archive database, restoration engine, signing service, or automated recovery is claimed.
