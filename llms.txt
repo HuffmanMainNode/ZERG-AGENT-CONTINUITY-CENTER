@@ -32,3 +32,8 @@ This file is a compact navigation index for language models, coding agents, sear
 - examples/checkpoint.example.json
 - examples/restoration-assessment.example.json
 - docs/LIFECYCLE.md
+
+- examples/agent-record.example.json
+- examples/execution-instance.example.json
+- examples/continuity-event.example.json
+- examples/retirement-record.example.json
