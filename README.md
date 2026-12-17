@@ -70,3 +70,17 @@ Never archive credentials, private keys, recovery phrases, or unnecessary person
 ## Current status and limits
 
 Specification and schema foundation only. No production recovery runtime, archive database, cryptographic signing service, automatic resurrection, or desktop interface is claimed. Schema validity does not prove secure storage or successful restoration.
+## Machine-readable lifecycle assets
+
+- [Agent identity schema](schemas/agent-record.schema.json).
+- [Execution instance schema](schemas/execution-instance.schema.json).
+- [Checkpoint schema](schemas/checkpoint.schema.json).
+- [Continuity event schema](schemas/continuity-event.schema.json).
+- [Restoration assessment schema](schemas/restoration-assessment.schema.json).
+- [Retirement record schema](schemas/retirement-record.schema.json).
+- [Synthetic checkpoint example](examples/checkpoint.example.json).
+- [Synthetic restoration assessment](examples/restoration-assessment.example.json).
+- [Lifecycle protocol](docs/LIFECYCLE.md) and [architecture](docs/ARCHITECTURE.md).
+- [Repository descriptor](zerg-repository.json), [agent contract](AGENTS.md), and [LLM index](llms.txt).
+
+Reconstruction creates a new execution instance. It never rewrites the prior execution history.
