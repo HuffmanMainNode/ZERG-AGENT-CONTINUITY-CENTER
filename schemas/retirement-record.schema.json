@@ -72,9 +72,13 @@
     "notes": {
       "type": "string",
       "minLength": 1
+    },
+    "schema_version": {
+      "const": "0.1.0"
     }
   },
   "required": [
+    "schema_version",
     "retirement_id",
     "worker_id",
     "execution_instance_id",
